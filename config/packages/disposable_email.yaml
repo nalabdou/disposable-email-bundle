@@ -1,0 +1,44 @@
+disposable_email:
+    # Directory where custom blacklist .txt files live.
+    # The sync command also writes downloaded lists here.
+    blacklist_directory: '%kernel.project_dir%/var/disposable'
+
+    # Domains added directly in config — no file required.
+    # extra_domains:
+    #     - mycompetitor-fake.com
+    #     - temporarydomain.io
+
+    # Set to false to skip loading the 500+ domain list bundled with the package.
+    # You would then rely entirely on remote_sources and/or custom files.
+    use_bundled_list: true
+
+    # Run `php bin/console disposable-email:sync` to fetch these lists.
+    remote_sources:
+        - url: 'https://raw.githubusercontent.com/eramitgupta/disposable-email/main/disposable_email.txt'
+          timeout: 30
+        # Add as many sources as you like:
+        # - url: 'https://example.com/my-disposable-list.txt'
+        #   timeout: 20
+
+    # Domains that are NEVER flagged as disposable, regardless of loader output.
+    # whitelist:
+    #     - mycompany.com
+    #     - staging.mycompany.com
+
+    cache:
+        # Set to true in production to avoid rebuilding the 100K+ domain set
+        # on every request. Requires symfony/cache to be installed.
+        enabled: false
+
+        # Any Symfony cache pool service ID (implements PSR-6 CacheItemPoolInterface).
+        pool: 'cache.app'
+
+        # TTL in seconds. 86400 = 24 hours.
+        ttl: 86400
+
+        # Prefix for cache keys (avoids collisions with other bundles).
+        key_prefix: 'disposable_email'
+
+    # Dispatch DisposableEmailCheckedEvent after every check.
+    # Disable for maximum throughput if you don't use the event.
+    dispatch_events: true
