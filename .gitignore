@@ -1,0 +1,34 @@
+# Composer vendor directory
+/vendor/
+
+# Composer lock file if you want to ignore it (optional)
+# composer.lock
+
+# PHPStorm / JetBrains IDEs
+/.idea/
+/*.iml
+
+# Mac OS
+.DS_Store
+
+# Logs and cache
+/logs/
+/cache/
+/tmp/
+/temp/
+
+# PHPUnit
+/coverage/
+/phpunit.xml.cache
+
+# PHPStan cache
+/phpstan/cache/
+
+# IDE specific
+*.vscode/
+
+# Backup / temporary files
+*~
+*.bak
+*.cache
+*.phar

@@ -1,0 +1,67 @@
+{
+    "name": "nalabdou/disposable-email-bundle",
+    "description": "Production-grade Symfony bundle to detect and block disposable email addresses. Ships with 100K+ domains, extensible loaders, PSR-6 caching, Twig helpers, and a sync console command.",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "keywords": [
+        "symfony",
+        "bundle",
+        "disposable",
+        "email",
+        "validation",
+        "blacklist",
+        "temporary-email",
+        "email-validation"
+    ],
+    "authors": [
+        {
+            "name": "Nadim Al Abdou",
+            "email": "nadim.alabdou@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "symfony/config": "^6.4|^7.0",
+        "symfony/console": "^6.4|^7.0",
+        "symfony/dependency-injection": "^6.4|^7.0",
+        "symfony/event-dispatcher": "^6.4|^7.0",
+        "symfony/http-kernel": "^6.4|^7.0",
+        "symfony/validator": "^6.4|^7.0",
+        "psr/cache": "^2.0|^3.0",
+        "psr/log": "^2.0|^3.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "symfony/framework-bundle": "^6.4|^7.0",
+        "symfony/cache": "^6.4|^7.0",
+        "symfony/twig-bundle": "^6.4|^7.0",
+        "phpstan/phpstan": "^1.10",
+        "friendsofphp/php-cs-fixer": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nalabdou\\DisposableEmailBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nalabdou\\DisposableEmailBundle\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "phpstan": "vendor/bin/phpstan analyse src --level=5",
+        "cs-fix": "vendor/bin/php-cs-fixer fix src"
+    },
+    "extra": {
+        "symfony": {
+            "allow-contrib": false
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "symfony/flex": true
+        }
+    }
+}

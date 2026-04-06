@@ -1,0 +1,5 @@
+# All files — Nalabdou is the default reviewer for every PR
+* @nalabdou
+
+# Public contracts — breaking changes need careful review
+src/Contract/ @nalabdou
